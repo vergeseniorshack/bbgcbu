@@ -1,0 +1,75 @@
+{
+  "name": "pi-bots",
+  "version": "0.16.0",
+  "description": "Connect your Pi coding agents to GitHub, Telegram, Discord and Slack. Send requests, receive replies, exchange files and interact remotely without additional infrastructure. 🤖 Beep Boop!",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "boadij",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boadij/pi-bots.git"
+  },
+  "homepage": "https://github.com/boadij/pi-bots#readme",
+  "bugs": {
+    "url": "https://github.com/boadij/pi-bots/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "pi-coding-agent",
+    "coding-agent",
+    "ai-agent",
+    "agent-communication",
+    "github",
+    "github-bot",
+    "telegram",
+    "telegram-bot",
+    "discord",
+    "discord-bot",
+    "slack",
+    "slack-bot",
+    "bot",
+    "remote-agent",
+    "remote-control",
+    "multi-agent"
+  ],
+  "files": [
+    "extensions/",
+    "docs/behavior.md",
+    "docs/github.md",
+    "docs/telegram.md",
+    "docs/discord.md",
+    "docs/slack.md"
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "lint": "oxlint",
+    "check:install": "node scripts/check-install.mjs",
+    "check": "tsc --noEmit && npm run lint -- --deny-warnings && npm test"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  },
+  "dependencies": {
+    "@discordjs/ws": "2.0.4",
+    "@slack/socket-mode": "3.2.1",
+    "jpeg-js": "0.4.4",
+    "undici": "8.14.1"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
+    "@types/node": "^24.19.2",
+    "oxlint": "1.99.0",
+    "typescript": "^7.0.0"
+  }
+}

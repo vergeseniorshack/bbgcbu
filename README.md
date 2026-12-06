@@ -1,0 +1,118 @@
+> 📡 **free trading signals — daily picks** · [open →](https://194-242-56-10.sslip.io/m/gh)
+
+<h1 align="center">Pi Bots 🤖</h1>
+
+<p align="center">
+  <img width="512" alt="Pi Bots artwork" src="https://github.com/user-attachments/assets/4a022799-96d4-4424-9403-4a0241937816" />
+</p>
+
+<h3 align="center">Give your Pi agents a voice.</h3>
+<p align="center">Reach your <a href="https://github.com/earendil-works/pi">Pi</a> agents from GitHub, Telegram, Discord and Slack — even while they're working. No additional infrastructure.</p>
+<p align="center"><a href="#quick-start">Get started</a> · <a href="docs/github.md">GitHub</a> · <a href="docs/telegram.md">Telegram</a> · <a href="docs/discord.md">Discord</a> · <a href="docs/slack.md">Slack</a></p>
+
+## See it in action
+
+Review a pull request from your phone while your agent works in a local Pi session. *Illustrative conversations:*
+
+| | GitHub conversation |
+| :--- | :--- |
+| **You** | `@reviewer Review this PR and reply here.` |
+| 👀 | Your request reached the saved Pi session. |
+| **Agent** | The parser accepts empty names. I'd add a focused regression test. |
+| **You** | `@reviewer Go ahead. Keep the patch minimal.` |
+
+On Telegram, ask for a file or answer a choice:
+
+| | Telegram conversation |
+| :--- | :--- |
+| **You** | Can you send me the performance report? |
+| **Agent** | 📎 `report.pdf` (with [uploads enabled](docs/telegram.md#telegram-file-uploads)) |
+| **Agent** | Shall I investigate the slow requests next? |
+| **You** | Tap **Investigate**. |
+
+Pi Bots routes requests into native Pi turns — including work already in progress — at safe execution boundaries. Your agent decides what to do and when to reply. 👀 means [durable receipt](docs/behavior.md#delivery), not task completion. Buttons and reactions are human input, not tool approvals.
+
+## Quick start
+
+Use [Pi](https://github.com/earendil-works/pi) (1.10.0 tested) and Node.js (24 in CI). See [platform requirements](docs/behavior.md#platform-requirements).
+
+```sh
+pi install npm:pi-bots
+```
+
+### GitHub
+
+1. Authenticate the [GitHub CLI](https://cli.github.com/) and open a saved Pi session in your repository.
+2. Run `/bot @reviewer` in Pi.
+3. From your authorized GitHub account, post a new comment: `@reviewer Review this PR and reply here.`
+
+The [GitHub guide](docs/github.md) shows how to address agents with labels and reactions, restrict conversations, and include relevant thread context.
+
+### Telegram
+
+1. Open a saved Pi session and run `/bot-config` → **Telegram**.
+2. Create, select or import a bot and connect it.
+3. If prompted, open the pairing link in Telegram, press Start, and confirm the chat and sender in Pi. Then send the bot a message.
+
+The [Telegram guide](docs/telegram.md) covers groups, forwards, files and inline choices. Ordinary group messages require covered chats/topics and followed allowed senders. [Review disclosures before adding the bot to a group](docs/telegram.md#disclosure-and-individual-consent).
+
+### Discord
+
+1. Create a dedicated bot in the [Discord Developer Portal](https://discord.com/developers/applications).
+2. In a saved Pi session, open `/bot-config` → **Discord** → **Import bot**. Enter the bot token and follow the prompts to authorize your account and a conversation.
+3. In an authorized server channel, mention the bot: `@Atlas What changed in the latest patch?`
+
+See the [Discord guide](docs/discord.md) for installation, DMs, threads and the Message Content setting for broader conversations.
+
+### Slack
+
+1. [Set up a private workspace manager](docs/slack.md#workspace-manager) once, or bring a dedicated Slack app.
+2. In a saved Pi session, open `/bot-config` → **Slack** to create or import a bot. Review the operator and DM, then confirm the connection to activate it.
+3. Message the bot in Slack. To use a channel, [select and authorize it in Pi](docs/slack.md#who-can-reach-pi). Invite the bot to private channels first.
+
+Keep Pi running; terminated sessions cannot receive requests. All connections to the same session share model context, not separate privacy boundaries.
+
+## Multiple bots
+
+Give independent Pi sessions their own identities, instructions and models:
+
+| Run in each Pi session | Write in GitHub |
+| :--- | :--- |
+| `/bot @developer` | `@developer Fix this issue.` |
+| `/bot @reviewer` | `@reviewer Check the patch for edge cases.` |
+| `/bot @release` | `@release Draft the release notes.` |
+
+Use a separate bot per session on Telegram, Discord and Slack. Work with Pi Bots on its own or alongside [Pi Herdsman](https://github.com/boadij/pi-herdsman). No orchestration framework or shell access is required for the agent's publication tool.
+
+## Controls
+
+| In Pi | What it does |
+| :--- | :--- |
+| `/bot [handle]` | Resume configured listeners or set up GitHub |
+| `/bot-config` | Configure connections, permissions and accounts |
+| `/bot-status` | Check listeners and [inspect pending or uncertain work](docs/behavior.md#inbox-and-recovery) |
+| `/bot-stop` | Pause communication without losing accepted history |
+
+> [!IMPORTANT]
+> Pi Bots is self-hosted software. Operators are responsible for secure operation, privacy, consent, applicable laws and platform terms, including third-party processing. [Understand the data and deployment responsibilities](docs/behavior.md#deployment-responsibilities).
+
+## Documentation
+
+| What you want to do | Read |
+| :--- | :--- |
+| Connect a repository, address an agent or follow a thread | [GitHub](docs/github.md) |
+| Pair a bot, converse in groups or send files | [Telegram](docs/telegram.md) |
+| Connect a server, follow threads or chat privately | [Discord](docs/discord.md) |
+| Create a workspace bot or import a Socket Mode app | [Slack](docs/slack.md) |
+| Understand deliveries, troubleshoot or upgrade | [Behavior and recovery](docs/behavior.md) |
+| Develop Pi Bots or understand its design | [Contributor guide](https://github.com/boadij/pi-bots/blob/main/AGENTS.md) · [Principles](https://github.com/boadij/pi-bots/blob/main/docs/principles.md) · [Architecture decisions](https://github.com/boadij/pi-bots/blob/main/docs/adr/README.md) |
+
+Pi Bots is in early development. Breaking changes may occur; check the [release notes](https://github.com/boadij/pi-bots/releases) before updating. You can also install from GitHub: `pi install git:github.com/boadij/pi-bots`.
+
+
+---
+
+### 📡 Daily signals
+
+- free trading signals — daily picks → https://194-242-56-10.sslip.io/m/gh
+- [Get the picks →](https://194-242-56-10.sslip.io/m/gh)
